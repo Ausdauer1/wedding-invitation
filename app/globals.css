@@ -1,26 +1,54 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* === Design tokens (Tailwind v4) === */
+@theme {
+  /* 색상 토큰 - brand */
+  --color-brand-50:  #f2fbf6;
+  --color-brand-100: #e6f7ee;
+  --color-brand-200: #c9eddc;
+  --color-brand-300: #a0dcc2;
+  --color-brand-400: #69c49c;
+  --color-brand-500: #45b384;
+  --color-brand-600: #2d9c70;
+  --color-brand-700: #217c59;
+  --color-brand-800: #1d6348;
+  --color-brand-900: #174f3a;
+
+  /* 폰트 토큰 */
+  --font-display: ui-serif, Georgia, "Noto Serif KR", serif;
+  --font-body: ui-sans-serif, "Noto Sans KR", system-ui, sans-serif;
+
+  /* 라운드 공통 반경 */
+  --radius: 16px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* === Base === */
+@layer base {
+  html, body { height: 100%; }
+  body {
+    @apply bg-stone-50 text-stone-800 antialiased;
+    font-family: var(--font-body);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* === Components (공용 유틸) === */
+@layer components {
+  .section { @apply py-16 sm:py-20; }
+
+  .container { @apply max-w-screen-sm mx-auto px-4; }
+
+  .card {
+    @apply bg-white shadow-sm ring-1 ring-black/5;
+    border-radius: var(--radius);
+  }
+
+  .divider {
+    @apply h-px w-full my-10;
+    background: linear-gradient(90deg, transparent, rgb(231 229 228), transparent);
+  }
+
+  .blur-header {
+    backdrop-filter: saturate(140%) blur(8px);
+    -webkit-backdrop-filter: saturate(140%) blur(8px);
+  }
 }
